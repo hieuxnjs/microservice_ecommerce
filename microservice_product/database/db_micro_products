@@ -1,0 +1,53 @@
+create table categories
+(
+    id                 varchar(36)          not null
+        primary key,
+    name               varchar(255)         null,
+    parent_id          varchar(255)         null,
+    is_deleted         tinyint(1) default 0 not null,
+    created_date       datetime             null,
+    created_by         varchar(255)         null,
+    last_modified_date datetime             null,
+    last_modified_by   varchar(255)         null
+);
+
+create table products
+(
+    id                 varchar(255)         not null
+        primary key,
+    name               varchar(255)         null,
+    price              decimal(15, 2)       not null,
+    quantity_stock     int                  null,
+    category_id        varchar(36)          null,
+    is_deleted         tinyint(1) default 0 not null,
+    created_date       datetime             null,
+    created_by         varchar(255)         null,
+    last_modified_date datetime             null,
+    last_modified_by   varchar(255)         null,
+    constraint fk_category_product
+        foreign key (category_id) references categories (id)
+);
+
+create index category_id
+    on products (category_id);
+
+INSERT INTO db_micro_products.categories (id, name, parent_id, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('572b7459-79b5-4994-8955-6f6f0ab76c43', 'Máy vi tính', 'dfb2efff-5946-4bd9-906c-14545240fc00', 0, '2026-11-27 19:13:59', 'system', '2026-11-27 19:13:59', 'system');
+INSERT INTO db_micro_products.categories (id, name, parent_id, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('cat-0001', 'Điện thoại', null, 0, '2026-11-27 20:14:39', 'admin', '2026-11-27 20:14:39', 'admin');
+INSERT INTO db_micro_products.categories (id, name, parent_id, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('cat-0002', 'Laptop', 'dfb2efff-5946-4bd9-906c-14545240fc00', 0, '2026-11-27 20:14:39', 'admin', '2026-11-27 19:36:35', 'system');
+INSERT INTO db_micro_products.categories (id, name, parent_id, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('cat-0003', 'Phụ kiện', null, 0, '2026-11-27 20:14:39', 'admin', '2026-11-27 20:14:39', 'admin');
+INSERT INTO db_micro_products.categories (id, name, parent_id, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('cat-0004', 'Điện thoại Android', 'cat-0001', 0, '2026-11-27 20:14:39', 'admin', '2026-11-27 20:14:39', 'admin');
+INSERT INTO db_micro_products.categories (id, name, parent_id, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('cat-0005', 'Thời trang nam', null, 0, '2026-11-28 23:20:38', 'system', '2026-11-28 23:20:38', 'system');
+INSERT INTO db_micro_products.categories (id, name, parent_id, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('cat-0006', 'Giày dép', null, 0, '2026-11-28 23:20:38', 'system', '2026-11-28 23:20:38', 'system');
+INSERT INTO db_micro_products.categories (id, name, parent_id, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('dfb2efff-5946-4bd9-906c-14545240fc00', 'Thiết bị điện tử', null, 0, '2026-11-27 19:12:02', 'system', '2026-11-27 19:12:02', 'system');
+
+
+INSERT INTO db_micro_products.products (id, name, price, quantity_stock, category_id, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('c4ca13aa-5af5-4ae6-9b4b-c5293fc2fc33', 'iPhone 17 Pro Max', 35000000.00, 50, 'cat-0001', 0, '2026-11-27 13:16:37', 'system', '2026-11-27 13:16:37', 'system');
+INSERT INTO db_micro_products.products (id, name, price, quantity_stock, category_id, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('f855c803-5a2b-45db-a47c-9577f9d7ffcd', 'iPhone 17 Pro Max', 34990000.00, 50, 'dfb2efff-5946-4bd9-906c-14545240fc00', 0, '2026-11-27 19:43:15', 'system', '2026-11-27 19:43:15', 'system');
+INSERT INTO db_micro_products.products (id, name, price, quantity_stock, category_id, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('prod-0001', 'iPhone 16 Pro Max', 32990000.00, 47, 'cat-0001', 0, '2026-11-27 20:14:39', 'admin', '2026-11-27 20:14:39', 'admin');
+INSERT INTO db_micro_products.products (id, name, price, quantity_stock, category_id, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('prod-0002', 'Samsung Galaxy S25 Ultra', 29990000.00, 22, 'cat-0004', 0, '2026-11-27 20:14:39', 'admin', '2026-11-29 04:39:21', 'admin');
+INSERT INTO db_micro_products.products (id, name, price, quantity_stock, category_id, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('prod-0003', 'MacBook Pro M4', 45990000.00, 16, 'cat-0002', 0, '2026-11-27 20:14:39', 'admin', '2026-11-29 04:39:21', 'admin');
+INSERT INTO db_micro_products.products (id, name, price, quantity_stock, category_id, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('prod-0004', 'Dell XPS 15', 38990000.00, 15, 'cat-0002', 0, '2026-11-27 20:14:39', 'admin', '2026-11-27 20:14:39', 'admin');
+INSERT INTO db_micro_products.products (id, name, price, quantity_stock, category_id, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('prod-0005', 'Tai nghe AirPods Pro 2', 5990000.00, 100, 'cat-0003', 0, '2026-11-27 20:14:39', 'admin', '2026-11-27 20:14:39', 'admin');
+INSERT INTO db_micro_products.products (id, name, price, quantity_stock, category_id, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('prod-0006', 'Sạc nhanh 65W', 450000.00, 200, 'cat-0003', 0, '2026-11-27 20:14:39', 'admin', '2026-11-27 20:14:39', 'admin');
+INSERT INTO db_micro_products.products (id, name, price, quantity_stock, category_id, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('prod-0007', 'Áo thun basic', 200000.00, 7, 'cat-0001', 0, '2026-11-28 23:20:38', 'system', '2026-11-28 23:20:38', 'system');
+INSERT INTO db_micro_products.products (id, name, price, quantity_stock, category_id, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('prod-0008', 'Quần jean', 400000.00, 1, 'cat-0001', 0, '2026-11-28 23:20:38', 'system', '2026-11-28 23:20:38', 'system');

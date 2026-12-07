@@ -1,0 +1,65 @@
+create table orders
+(
+    id                 varchar(36)          not null
+        primary key,
+    customer_id        varchar(36)          not null,
+    status             varchar(20)          not null,
+    total_amount       decimal(15, 2)       not null,
+    version            bigint     default 0 not null,
+    is_deleted         tinyint(1) default 0 not null,
+    created_date       datetime             null,
+    created_by         varchar(255)         null,
+    last_modified_date datetime             null,
+    last_modified_by   varchar(255)         null,
+    cancel_reason      varchar(255)         null,
+    constraint chk_orders_total
+        check (`total_amount` >= 0)
+);
+
+create table order_items
+(
+    id                 varchar(36)          not null
+        primary key,
+    order_id           varchar(36)          not null,
+    product_id         varchar(36)          not null,
+    product_name       varchar(150)         not null,
+    price              decimal(15, 2)       not null,
+    quantity           int                  not null,
+    is_deleted         tinyint(1) default 0 not null,
+    created_date       datetime             null,
+    created_by         varchar(255)         null,
+    last_modified_date datetime             null,
+    last_modified_by   varchar(255)         null,
+    constraint fk_order_order_item
+        foreign key (order_id) references orders (id),
+    constraint chk_item_price
+        check (`price` >= 0),
+    constraint chk_item_qty
+        check (`quantity` > 0)
+);
+
+create index idx_order_items_order
+    on order_items (order_id);
+
+create index idx_orders_customer_status
+    on orders (customer_id, status);
+
+INSERT INTO db_micro_orders.order_items (id, order_id, product_id, product_name, price, quantity, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('29815589-903b-4c92-84fb-8b8425f8cfd9', 'fd6c0451-7b39-4550-8279-1e41713bc0ca', 'prod-0001', 'iPhone 16 Pro Max', 32990000.00, 2, 0, '2026-11-28 12:13:54', 'system', '2026-11-28 12:13:54', 'system');
+INSERT INTO db_micro_orders.order_items (id, order_id, product_id, product_name, price, quantity, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('329b92a3-be1e-4bca-bc5e-ff49196cc769', 'd9db9417-551c-4599-97bf-a075291c2993', 'product-002', 'Mouse Logitech', 500000.00, 1, 0, '2026-11-27 21:23:08', 'system', '2026-11-27 21:23:08', 'system');
+INSERT INTO db_micro_orders.order_items (id, order_id, product_id, product_name, price, quantity, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('3967f3ed-0814-469c-a5d9-51697f82fc85', '058d96c5-e3fc-482e-a801-2b2725a3d1c9', 'prod-0002', 'Samsung Galaxy S25 Ultra', 29990000.00, 2, 0, '2026-11-29 04:29:57', 'system', '2026-11-29 04:29:57', 'system');
+INSERT INTO db_micro_orders.order_items (id, order_id, product_id, product_name, price, quantity, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('39caf691-e4c5-4279-9ff1-eb2cc995177d', 'd9db9417-551c-4599-97bf-a075291c2993', 'product-001', 'Laptop Dell Inspiron', 15000000.00, 2, 0, '2026-11-27 21:23:08', 'system', '2026-11-27 21:23:08', 'system');
+INSERT INTO db_micro_orders.order_items (id, order_id, product_id, product_name, price, quantity, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('47e3acb3-1694-472b-ad67-59976fe48b0c', '2d044a90-e5ed-4534-969a-50f5c9df97d1', 'prod-0002', 'Samsung Galaxy S25 Ultra', 29990000.00, 5, 0, '2026-11-28 16:32:04', 'system', '2026-11-28 16:32:04', 'system');
+INSERT INTO db_micro_orders.order_items (id, order_id, product_id, product_name, price, quantity, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('6208d309-4f79-411c-9709-18780d82a85e', '058d96c5-e3fc-482e-a801-2b2725a3d1c9', 'prod-0003', 'MacBook Pro M4', 45990000.00, 1, 0, '2026-11-29 04:29:57', 'system', '2026-11-29 04:29:57', 'system');
+INSERT INTO db_micro_orders.order_items (id, order_id, product_id, product_name, price, quantity, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('6a78f91b-1c05-4e3c-bf41-53b3c3845ac6', 'd6aac197-b92c-4370-8a1c-4367f709890b', 'prod-0003', 'MacBook Pro M4', 45990000.00, 1, 0, '2026-11-28 19:24:30', 'system', '2026-11-28 19:24:30', 'system');
+INSERT INTO db_micro_orders.order_items (id, order_id, product_id, product_name, price, quantity, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('9074a1c6-5360-4e7e-85b2-117712539617', 'b9c0fd29-4743-42ba-9efb-8afc6476414c', 'prod-0003', 'MacBook Pro M4', 45990000.00, 1, 0, '2026-11-29 04:39:21', 'system', '2026-11-29 04:39:21', 'system');
+INSERT INTO db_micro_orders.order_items (id, order_id, product_id, product_name, price, quantity, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('9c0d0f7e-2c5e-4349-a576-20887bca79e9', 'b9c0fd29-4743-42ba-9efb-8afc6476414c', 'prod-0002', 'Samsung Galaxy S25 Ultra', 29990000.00, 1, 0, '2026-11-29 04:39:21', 'system', '2026-11-29 04:39:21', 'system');
+INSERT INTO db_micro_orders.order_items (id, order_id, product_id, product_name, price, quantity, is_deleted, created_date, created_by, last_modified_date, last_modified_by) VALUES ('be81206d-02c8-4ef1-842b-14e7dd1d304b', 'd6aac197-b92c-4370-8a1c-4367f709890b', 'prod-0002', 'Samsung Galaxy S25 Ultra', 29990000.00, 2, 0, '2026-11-28 19:24:30', 'system', '2026-11-28 19:24:30', 'system');
+
+
+INSERT INTO db_micro_orders.orders (id, customer_id, status, total_amount, version, is_deleted, created_date, created_by, last_modified_date, last_modified_by, cancel_reason) VALUES ('058d96c5-e3fc-482e-a801-2b2725a3d1c9', 'customer-006', 'CONFIRMED', 105970000.00, 1, 0, '2026-11-29 04:29:57', 'system', '2026-11-29 04:29:58', 'system', null);
+INSERT INTO db_micro_orders.orders (id, customer_id, status, total_amount, version, is_deleted, created_date, created_by, last_modified_date, last_modified_by, cancel_reason) VALUES ('2d044a90-e5ed-4534-969a-50f5c9df97d1', 'customer-002', 'PENDING', 149950000.00, 0, 0, '2026-11-28 16:32:04', 'system', '2026-11-28 16:32:04', 'system', null);
+INSERT INTO db_micro_orders.orders (id, customer_id, status, total_amount, version, is_deleted, created_date, created_by, last_modified_date, last_modified_by, cancel_reason) VALUES ('96f924fd-9442-419e-aaf0-c941a546c2c5', 'customer-001', 'PENDING', 1000000.00, 0, 0, '2026-11-28 16:31:33', 'system', '2026-11-28 16:31:33', 'system', null);
+INSERT INTO db_micro_orders.orders (id, customer_id, status, total_amount, version, is_deleted, created_date, created_by, last_modified_date, last_modified_by, cancel_reason) VALUES ('b9c0fd29-4743-42ba-9efb-8afc6476414c', 'customer-008', 'CONFIRMED', 75980000.00, 1, 0, '2026-11-29 04:39:21', 'system', '2026-11-29 04:39:21', 'system', null);
+INSERT INTO db_micro_orders.orders (id, customer_id, status, total_amount, version, is_deleted, created_date, created_by, last_modified_date, last_modified_by, cancel_reason) VALUES ('d6aac197-b92c-4370-8a1c-4367f709890b', 'customer-006', 'PENDING', 105970000.00, 0, 0, '2026-11-28 19:24:30', 'system', '2026-11-28 19:24:30', 'system', null);
+INSERT INTO db_micro_orders.orders (id, customer_id, status, total_amount, version, is_deleted, created_date, created_by, last_modified_date, last_modified_by, cancel_reason) VALUES ('d9db9417-551c-4599-97bf-a075291c2993', 'user-001', 'SHIPPING', 30500000.00, 3, 0, '2026-11-27 21:23:08', 'system', '2026-11-27 21:43:31', 'system', null);
+INSERT INTO db_micro_orders.orders (id, customer_id, status, total_amount, version, is_deleted, created_date, created_by, last_modified_date, last_modified_by, cancel_reason) VALUES ('fd6c0451-7b39-4550-8279-1e41713bc0ca', 'user-001', 'PENDING', 95970000.00, 0, 0, '2026-11-28 12:13:54', 'system', '2026-11-28 12:13:54', 'system', null);
