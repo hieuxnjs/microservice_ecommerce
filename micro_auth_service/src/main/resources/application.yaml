@@ -1,0 +1,12 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: micro_auth_service
+
+keycloak:
+  auth-server-url: http://localhost:8180
+  realm: microservice_1
+  client-id: backend
+  client-secret: zbU15VbXtfEXx98i9B2FzT9CfYoCaCh6IaAKOj8fSOjRWinXDnrYYuqxJQ1sXBjBfnLsGEU3oPDajZUyuuRmxf

@@ -1,0 +1,17 @@
+package com.hieu.microservice_order.kafka.event;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class ProductLockedEvent {
+    private String orderId;
+    private boolean locked;
+    private String reason;
+}
